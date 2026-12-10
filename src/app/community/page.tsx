@@ -253,8 +253,9 @@ export default function CommunityPage() {
       {/* Main Centered Social Hub Card Container */}
       <main className="grow max-w-lg mx-auto px-4 sm:px-6 pt-16 pb-12 w-full flex flex-col items-center justify-center relative z-10">
         
-        {/* Obsidian Glass Card with Laser Border Beam */}
-        <div className="relative w-full rounded-[2rem] bg-white/[0.04] border border-white/20 backdrop-blur-2xl p-7 sm:p-9 shadow-[0_25px_70px_rgba(0,0,0,0.8),0_0_40px_rgba(168,85,247,0.15)] flex flex-col items-center text-center gap-5 mt-12 tilt-card scroll-scale-in border-beam-card">
+        {/* Apple VisionOS Glass Social Card */}
+        <div className="relative w-full rounded-[2.5rem] apple-glass-card apple-glass-sheen p-7 sm:p-9 shadow-[0_30px_90px_rgba(0,0,0,0.85),0_0_50px_rgba(168,85,247,0.25)] flex flex-col items-center text-center gap-5 mt-12 tilt-card scroll-scale-in">
+          <div className="apple-glass-glare" />
           <div className="tilt-glare" />
           
           {/* Top Circular Protruding Avatar with Concentric Cyber Rings */}
@@ -267,7 +268,7 @@ export default function CommunityPage() {
             />
             
             <div className="w-full h-full rounded-full bg-gradient-to-tr from-[#6b117b] to-[#b01e68] p-1 shadow-[0_0_35px_rgba(168,85,247,0.7)] hover:scale-105 transition-transform duration-300">
-              <div className="w-full h-full rounded-full overflow-hidden relative border-2 border-white">
+              <div className="w-full h-full rounded-full overflow-hidden relative border-2 border-white shadow-inner">
                 <NextImage 
                   src="/logo.png" 
                   alt="Floor Frost Avatar" 
@@ -288,7 +289,7 @@ export default function CommunityPage() {
 
           {/* Creator Name, Title & Live Status */}
           <div className="flex flex-col items-center gap-1.5 mt-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950/60 border border-purple-500/40 text-[11px] font-mono text-purple-200 uppercase tracking-widest backdrop-blur-md mb-1 shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full apple-glass-pill text-[11px] font-mono text-purple-200 uppercase tracking-widest mb-1 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-lime-400 animate-ping" />
               <span>OFFICIAL SOCIAL ECOSYSTEM</span>
             </div>
@@ -305,8 +306,8 @@ export default function CommunityPage() {
             </div>
           </div>
 
-          {/* 4 Statistics Grid with Roll-Up Counter Animation (2x2 on mobile, 4 in a row on desktop) */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3 w-full py-4 sm:py-5 border-y border-white/10 my-1 bg-white/[0.03] rounded-2xl backdrop-blur-md">
+          {/* 4 Statistics Grid with Apple Glass Framing */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3 w-full py-4 sm:py-5 border-y border-white/10 my-1 apple-glass rounded-2xl">
             <div className="flex flex-col items-center p-1 sm:p-0">
               <span className="text-base sm:text-xl font-black text-white font-mono drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]">
                 <AnimatedCounter value={subStats.subscriberCount} />
@@ -333,7 +334,7 @@ export default function CommunityPage() {
             </div>
           </div>
 
-          {/* High-Energy YouTube & Discord Buttons */}
+          {/* High-Energy YouTube & Discord Buttons (Apple Glass Pill Style) */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full pt-1">
             
             {/* 1. YouTube Official Button */}
@@ -342,7 +343,7 @@ export default function CommunityPage() {
               target="_blank"
               rel="noreferrer"
               title="Visit Official YouTube Channel"
-              className="w-full sm:w-auto grow py-3.5 px-6 rounded-2xl bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-pink-600 text-white flex items-center justify-center gap-3 text-sm font-bold shadow-[0_0_25px_rgba(239,68,68,0.5)] hover:shadow-[0_0_40px_rgba(239,68,68,0.8)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-red-400/50 magnetic-btn group"
+              className="w-full sm:w-auto grow py-3.5 px-6 rounded-2xl apple-glass-pill bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-pink-600 text-white flex items-center justify-center gap-3 text-sm font-bold shadow-[0_10px_30px_rgba(239,68,68,0.45)] hover:shadow-[0_15px_40px_rgba(239,68,68,0.7)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 magnetic-btn group"
             >
               <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
@@ -361,7 +362,7 @@ export default function CommunityPage() {
               target="_blank"
               rel="noreferrer"
               title="Join Floor Frost Discord Legion"
-              className="w-full sm:w-auto grow py-3.5 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white flex items-center justify-center gap-3 text-sm font-bold shadow-[0_0_25px_rgba(99,102,241,0.5)] hover:shadow-[0_0_40px_rgba(99,102,241,0.8)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 border border-indigo-400/50 magnetic-btn group"
+              className="w-full sm:w-auto grow py-3.5 px-6 rounded-2xl apple-glass-pill bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white flex items-center justify-center gap-3 text-sm font-bold shadow-[0_10px_30px_rgba(99,102,241,0.45)] hover:shadow-[0_15px_40px_rgba(99,102,241,0.7)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 magnetic-btn group"
             >
               <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
                 <svg className="w-4 h-4 fill-white" viewBox="0 0 24 24">
@@ -376,7 +377,7 @@ export default function CommunityPage() {
 
           </div>
 
-          {/* Dynamic Live Latest YouTube Upload Card */}
+          {/* Dynamic Live Latest YouTube Upload Card (Apple Glass Card) */}
           {latestVideo && (
             <div className="w-full pt-1">
               <a
@@ -384,10 +385,11 @@ export default function CommunityPage() {
                 target="_blank"
                 rel="noreferrer"
                 title={`Watch latest video: ${latestVideo.title}`}
-                className="w-full p-3 sm:p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-red-500/60 shadow-lg hover:shadow-[0_0_25px_rgba(239,68,68,0.25)] transition-all duration-300 flex items-center gap-3 text-left group cursor-pointer tilt-card"
+                className="w-full p-3 sm:p-3.5 rounded-2xl apple-glass-card apple-glass-sheen shadow-lg hover:shadow-[0_15px_40px_rgba(239,68,68,0.3)] transition-all duration-300 flex items-center gap-3 text-left group cursor-pointer tilt-card"
               >
+                <div className="apple-glass-glare" />
                 {/* Video Thumbnail with Play Overlay */}
-                <div className="w-20 h-12 sm:w-24 sm:h-14 rounded-xl overflow-hidden relative shrink-0 border border-white/15 bg-black/60 shadow-md">
+                <div className="w-20 h-12 sm:w-24 sm:h-14 rounded-xl overflow-hidden relative shrink-0 border border-white/20 bg-black/60 shadow-md">
                   <NextImage
                     src={latestVideo.thumbnail}
                     alt={latestVideo.title}

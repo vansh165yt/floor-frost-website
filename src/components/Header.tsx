@@ -104,12 +104,14 @@ export default function Header({
         pointerEvents
       }}
     >
-      {/* Main Glass Navigation Bar */}
-      <header className="w-full px-3.5 sm:px-7 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4 rounded-full bg-black/60 border border-white/20 backdrop-blur-xl shadow-2xl text-white relative z-20">
+      {/* Main Apple VisionOS Glass Navigation Dock */}
+      <header className="w-full px-3.5 sm:px-7 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-4 rounded-full apple-glass-dock apple-glass-sheen-loop text-white relative z-20 animate-apple-float">
+        {/* Apple Glass Chamfered Top Light Edge */}
+        <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/60 to-transparent pointer-events-none" />
         
         {/* Brand Logo & Title */}
         <Link href="/?scroll=end" className="flex items-center gap-2 sm:gap-2.5 group shrink-0">
-          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-purple-400 shadow-md relative shrink-0">
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden border border-white/40 shadow-[0_0_15px_rgba(168,85,247,0.4)] relative shrink-0 group-hover:scale-105 transition-transform duration-300">
             <NextImage src="/logo.png" alt="Floor Frost Logo" fill className="object-cover" />
           </div>
           <span className="font-black tracking-wider text-xs sm:text-sm uppercase text-white group-hover:text-purple-300 transition-colors whitespace-nowrap">
@@ -117,58 +119,58 @@ export default function Header({
           </span>
         </Link>
 
-        {/* Main Header Navigation Links (Desktop/Tablet Only - Hidden on Mobile) */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2 text-xs sm:text-sm font-medium text-white/90">
+        {/* Main Header Navigation Links (Desktop/Tablet Only - Hidden on Mobile with macOS Dock Magnification Wave) */}
+        <nav className="hidden md:flex items-center gap-1.5 lg:gap-2 text-xs sm:text-sm font-medium text-white/90 apple-dock-nav">
           {activePage !== 'home' && (
-            <Link href="/?scroll=end" className="px-3 py-1.5 rounded-full hover:bg-white/10 hover:text-purple-300 transition-all duration-200 drop-shadow magnetic-btn">
+            <Link href="/?scroll=end" className="px-3.5 py-1.5 rounded-full apple-glass-pill text-white/90 hover:text-white transition-all duration-200 shadow-sm magnetic-btn">
               Home
             </Link>
           )}
           {activePage !== 'projects' && (
-            <Link href="/projects" className="px-3 py-1.5 rounded-full hover:bg-white/10 hover:text-purple-300 transition-all duration-200 drop-shadow magnetic-btn">
+            <Link href="/projects" className="px-3.5 py-1.5 rounded-full apple-glass-pill text-white/90 hover:text-white transition-all duration-200 shadow-sm magnetic-btn">
               Projects
             </Link>
           )}
           {activePage !== 'community' && (
-            <Link href="/community" className="px-3 py-1.5 rounded-full hover:bg-white/10 hover:text-purple-300 transition-all duration-200 drop-shadow magnetic-btn">
+            <Link href="/community" className="px-3.5 py-1.5 rounded-full apple-glass-pill text-white/90 hover:text-white transition-all duration-200 shadow-sm magnetic-btn">
               Social
             </Link>
           )}
           {activePage !== 'announcements' && (
-            <Link href="/announcements" className="px-3 py-1.5 rounded-full hover:bg-white/10 hover:text-purple-300 transition-all duration-200 drop-shadow magnetic-btn">
+            <Link href="/announcements" className="px-3.5 py-1.5 rounded-full apple-glass-pill text-white/90 hover:text-white transition-all duration-200 shadow-sm magnetic-btn">
               Announcements
             </Link>
           )}
           {activePage !== 'videos' && (
-            <Link href="/videos" className="px-3 py-1.5 rounded-full hover:bg-white/10 hover:text-purple-300 transition-all duration-200 drop-shadow magnetic-btn">
+            <Link href="/videos" className="px-3.5 py-1.5 rounded-full apple-glass-pill text-white/90 hover:text-white transition-all duration-200 shadow-sm magnetic-btn">
               Videos
             </Link>
           )}
         </nav>
 
-        {/* Right Section: Subs Badge + 3 Parallel Lines Hamburger Toggle */}
+        {/* Right Section: Subs Badge + Apple Glass Hamburger Toggle */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           
-          {/* Live Subscriber Badge - Compact on Mobile */}
+          {/* Live Subscriber Badge with Apple Glass Pill Polish */}
           <a
             href="https://youtube.com/@floorfrost"
             target="_blank"
             rel="noreferrer"
-            className="text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-red-600 hover:bg-red-500 hover:shadow-[0_0_20px_rgba(239,68,68,0.5)] hover:scale-105 active:scale-95 transition-all text-white shadow-md flex items-center gap-1.5 shrink-0 whitespace-nowrap magnetic-btn"
+            className="text-[11px] sm:text-xs font-semibold px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:from-red-500 hover:to-rose-500 border border-white/30 shadow-[0_4px_16px_rgba(239,68,68,0.45),inset_0_1px_1px_rgba(255,255,255,0.4)] hover:scale-105 active:scale-95 transition-all text-white flex items-center gap-1.5 shrink-0 whitespace-nowrap magnetic-btn"
           >
             <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white animate-ping" />
             <span>{subStats.subscriberCount} Subs</span>
           </a>
 
-          {/* 3 Parallel Lines Hamburger Menu Toggle Button */}
+          {/* Apple VisionOS Frosted Glass Hamburger Toggle */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle Navigation Menu"
             title="Navigation Menu"
-            className={`p-1.5 sm:p-2 rounded-full transition-all duration-300 border backdrop-blur-md flex items-center justify-center shrink-0 hover:scale-105 active:scale-95 ${
+            className={`p-1.5 sm:p-2 rounded-full apple-glass-pill transition-all duration-300 flex items-center justify-center shrink-0 hover:scale-105 active:scale-95 ${
               menuOpen
-                ? 'bg-purple-600 text-white border-pink-400 shadow-[0_0_20px_rgba(236,72,153,0.7)] rotate-90'
-                : 'bg-white/10 text-white border-white/20 hover:bg-white/20 hover:border-purple-400 hover:shadow-[0_0_20px_rgba(168,85,247,0.4)]'
+                ? 'bg-purple-600/80 text-white border-pink-400/80 shadow-[0_0_20px_rgba(236,72,153,0.7)] rotate-90'
+                : 'text-white/90 hover:text-white hover:border-white/40'
             }`}
           >
             {menuOpen ? (
@@ -189,9 +191,11 @@ export default function Header({
         </div>
       </header>
 
-      {/* DROPDOWN MENU BOX SLIDING DOWN VISIBLY FROM MAIN HEADER */}
+      {/* DROPDOWN MENU BOX SLIDING DOWN VISIBLY FROM MAIN HEADER WITH APPLE GLASS */}
       {menuOpen && (
-        <div className="absolute top-full left-0 right-0 mt-2 sm:mt-3 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#0c0719]/98 border-2 border-purple-500/40 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_35px_rgba(168,85,247,0.25)] flex flex-col gap-3 sm:gap-4 text-white z-50 animate-slide-down max-h-[80vh] overflow-y-auto">
+        <div className="!absolute top-full left-0 right-0 mt-2 sm:mt-3 p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl apple-glass-card apple-glass-sheen shadow-[0_30px_80px_rgba(0,0,0,0.95),0_0_40px_rgba(168,85,247,0.25)] flex flex-col gap-3 sm:gap-4 text-white z-50 animate-slide-down max-h-[80vh] overflow-y-auto">
+          {/* Apple Specular Top Highlight */}
+          <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none" />
           
           <div className="flex items-center justify-between pb-3 border-b border-white/10 px-1">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-purple-300 flex items-center gap-2">
@@ -210,7 +214,7 @@ export default function Header({
                   key={page.key}
                   href={page.href}
                   onClick={() => setMenuOpen(false)}
-                  className="p-3.5 sm:p-4 rounded-2xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-purple-400/60 hover:shadow-[0_0_25px_rgba(168,85,247,0.2)] transition-all duration-200 flex flex-col gap-1 group cursor-pointer"
+                  className="p-3.5 sm:p-4 rounded-2xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] hover:border-white/35 hover:shadow-[0_8px_30px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.3)] transition-all duration-200 flex flex-col gap-1 group cursor-pointer"
                 >
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm sm:text-base font-bold uppercase text-white group-hover:text-purple-300 group-hover:translate-x-1 transition-all">
@@ -226,23 +230,23 @@ export default function Header({
                 </Link>
               ))}
 
-            {/* Featured App Item (Pingu AI App - No Emojis) */}
+            {/* Featured App Item (Pingu AI App - Apple Frosted Style) */}
             <a
               href="https://pingu.xo.je"
               target="_blank"
               rel="noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="p-3.5 sm:p-4 rounded-2xl border border-pink-500/40 bg-pink-950/20 hover:border-pink-400 hover:shadow-[0_0_30px_rgba(236,72,153,0.3)] transition-all flex flex-col gap-1 group cursor-pointer"
+              className="p-3.5 sm:p-4 rounded-2xl border border-pink-400/40 bg-pink-950/25 hover:border-pink-300/70 hover:bg-pink-950/40 hover:shadow-[0_10px_35px_rgba(236,72,153,0.35),inset_0_1px_1px_rgba(255,255,255,0.3)] transition-all flex flex-col gap-1 group cursor-pointer"
             >
               <div className="flex items-center justify-between">
                 <h3 className="text-sm sm:text-base font-bold uppercase text-white group-hover:text-pink-300 group-hover:translate-x-1 transition-all flex items-center gap-2">
-                  <div className="w-5 h-5 rounded-md overflow-hidden relative border border-white/20 shrink-0 bg-[#a5b4fc]">
+                  <div className="w-5 h-5 rounded-md overflow-hidden relative border border-white/30 shrink-0 bg-[#a5b4fc] shadow-sm">
                     <NextImage src="/pingu-logo.png" alt="Pingu AI" fill className="object-cover" />
                   </div>
                   <span>Pingu AI App</span>
                   <span className="text-xs">↗</span>
                 </h3>
-                <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 uppercase">
+                <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 uppercase shadow-xs">
                   LIVE APP
                 </span>
               </div>
@@ -263,7 +267,7 @@ export default function Header({
                 href="https://youtube.com/@floorfrost"
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-1.5 rounded-full bg-red-600/80 hover:bg-red-600 text-white text-xs font-semibold flex items-center gap-1 transition-all"
+                className="px-4 py-1.5 rounded-full apple-glass-pill bg-red-600/70 hover:bg-red-600 text-white text-xs font-semibold flex items-center gap-1 transition-all"
               >
                 <span>YouTube Channel ↗</span>
               </a>
@@ -271,7 +275,7 @@ export default function Header({
                 href="https://discord.gg/aN5CCRT6CS"
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-1.5 rounded-full bg-[#5865f2]/80 hover:bg-[#5865f2] text-white text-xs font-semibold flex items-center gap-1 transition-all"
+                className="px-4 py-1.5 rounded-full apple-glass-pill bg-[#5865f2]/70 hover:bg-[#5865f2] text-white text-xs font-semibold flex items-center gap-1 transition-all"
               >
                 <span>Discord Legion ↗</span>
               </a>

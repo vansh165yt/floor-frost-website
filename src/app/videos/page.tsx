@@ -377,9 +377,10 @@ export default function VideosPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 relative z-10 flex flex-col gap-10">
 
         {/* ============================================================ */}
-        {/* 1. HERO SECTION BANNER WITH HOLOGRAPHIC ACCENTS */}
+        {/* 1. HERO SECTION BANNER WITH APPLE GLASS EFFECT */}
         {/* ============================================================ */}
-        <div className="relative rounded-2xl sm:rounded-[2.5rem] bg-gradient-to-br from-white/[0.05] via-[#10071c]/90 to-[#090412]/95 border-2 border-purple-500/30 backdrop-blur-2xl p-6 sm:p-10 shadow-[0_15px_45px_rgba(0,0,0,0.6)] flex flex-col items-start gap-6 overflow-hidden group scroll-fade-up shimmer-glass-card">
+        <div className="relative rounded-2xl sm:rounded-[2.5rem] apple-glass-card apple-glass-sheen p-6 sm:p-10 shadow-[0_25px_70px_rgba(0,0,0,0.85)] flex flex-col items-start gap-6 overflow-hidden group scroll-fade-up">
+          <div className="apple-glass-glare" />
           <div className="tilt-glare" />
           
           {/* Top-Right Decorative Cosmic Sphere */}

@@ -338,15 +338,19 @@ export default function CosmicEffects() {
       const maxTilt = 6;
       const rotateX = -((y - centerY) / centerY) * maxTilt;
       const rotateY = ((x - centerX) / centerX) * maxTilt;
+      const shadowX = (-rotateY * 3.5).toFixed(1);
+      const shadowY = (rotateX * 3.5).toFixed(1);
 
       targetElement.style.setProperty('--mouse-x', `${x}px`);
       targetElement.style.setProperty('--mouse-y', `${y}px`);
+      targetElement.style.setProperty('--shadow-shift-x', `${shadowX}px`);
+      targetElement.style.setProperty('--shadow-shift-y', `${shadowY}px`);
       targetElement.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
       rafId = null;
     };
 
     const handlePointerMove = (e: PointerEvent) => {
-      const target = (e.target as HTMLElement)?.closest('.tilt-card, [data-tilt]') as HTMLElement | null;
+      const target = (e.target as HTMLElement)?.closest('.tilt-card, [data-tilt], .apple-glass-card') as HTMLElement | null;
       if (!target) return;
 
       if (target !== targetElement) {
@@ -363,10 +367,12 @@ export default function CosmicEffects() {
     };
 
     const handlePointerLeave = (e: PointerEvent) => {
-      const target = (e.target as HTMLElement)?.closest('.tilt-card, [data-tilt]') as HTMLElement | null;
+      const target = (e.target as HTMLElement)?.closest('.tilt-card, [data-tilt], .apple-glass-card') as HTMLElement | null;
       if (!target) return;
 
       target.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+      target.style.setProperty('--shadow-shift-x', '0px');
+      target.style.setProperty('--shadow-shift-y', '0px');
       if (target === targetElement) {
         targetElement = null;
         targetRect = null;
@@ -742,10 +748,22 @@ export default function CosmicEffects() {
         </>
       )}
 
-      {/* 3. Cosmic Aurora Ambient Glow Drift in Background */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-35">
-        <div className="absolute -top-[20%] -left-[10%] w-[55vw] h-[55vw] rounded-full bg-[radial-gradient(circle,rgba(147,51,234,0.22)_0%,rgba(236,72,153,0.1)_45%,transparent_70%)] animate-aurora-drift" />
-        <div className="absolute top-[40%] -right-[15%] w-[50vw] h-[50vw] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.18)_0%,rgba(168,85,247,0.12)_45%,transparent_70%)] animate-aurora-drift" style={{ animationDirection: 'reverse', animationDuration: '38s' }} />
+      {/* 3. Apple VisionOS Liquid Glass Ambient Refraction Blobs & Cosmic Aurora */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none">
+        {/* Apple Liquid Glass Morphing Blobs */}
+        <div 
+          className="absolute -top-[15%] left-[10%] w-[48vw] h-[48vw] min-w-[320px] min-h-[320px] rounded-full bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.32)_0%,rgba(147,51,234,0.14)_45%,transparent_70%)] blur-[95px] animate-apple-liquid-1 will-change-transform" 
+        />
+        <div 
+          className="absolute top-[35%] -right-[10%] w-[44vw] h-[44vw] min-w-[300px] min-h-[300px] rounded-full bg-[radial-gradient(circle_at_center,rgba(236,72,153,0.26)_0%,rgba(219,39,119,0.12)_45%,transparent_70%)] blur-[100px] animate-apple-liquid-2 will-change-transform" 
+        />
+        <div 
+          className="absolute bottom-[-10%] left-[20%] w-[42vw] h-[42vw] min-w-[280px] min-h-[280px] rounded-full bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.22)_0%,rgba(56,189,248,0.09)_45%,transparent_70%)] blur-[90px] animate-apple-liquid-3 will-change-transform" 
+        />
+
+        {/* Ambient Aurora Drift */}
+        <div className="absolute -top-[20%] -left-[10%] w-[55vw] h-[55vw] rounded-full bg-[radial-gradient(circle,rgba(147,51,234,0.15)_0%,rgba(236,72,153,0.06)_45%,transparent_70%)] animate-aurora-drift opacity-40" />
+        <div className="absolute top-[40%] -right-[15%] w-[50vw] h-[50vw] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.12)_0%,rgba(168,85,247,0.08)_45%,transparent_70%)] animate-aurora-drift opacity-40" style={{ animationDirection: 'reverse', animationDuration: '38s' }} />
       </div>
 
       {/* 4. Subtle Twinkling Cosmic Micro-Stars Canvas */}
@@ -755,19 +773,19 @@ export default function CosmicEffects() {
         style={{ mixBlendMode: 'screen' }}
       />
 
-      {/* 5. Floating Back to Top Glass Orb Button (Desktop / Tablet) */}
+      {/* 5. Floating Back to Top Apple Glass Pill Button (Desktop / Tablet) */}
       {showBackToTop && (
         <button
           onClick={scrollToTop}
           aria-label="Back to Top"
           title="Back to Top"
-          className="fixed bottom-6 right-6 z-50 hidden md:flex p-3 sm:p-3.5 rounded-full bg-[#120a24]/85 border-2 border-purple-500/50 hover:border-pink-400 text-white shadow-[0_0_30px_rgba(168,85,247,0.4),0_10px_25px_rgba(0,0,0,0.8)] backdrop-blur-xl hover:scale-110 active:scale-95 transition-all duration-300 group cursor-pointer animate-portal-fade items-center justify-center magnetic-btn"
+          className="!fixed bottom-6 right-6 z-50 hidden md:flex p-3 sm:p-3.5 rounded-full apple-glass-pill text-white shadow-[0_15px_35px_rgba(0,0,0,0.7),0_0_25px_rgba(168,85,247,0.35)] backdrop-blur-2xl hover:scale-110 active:scale-95 transition-all duration-300 group cursor-pointer animate-portal-fade items-center justify-center magnetic-btn"
         >
           <div className="relative flex items-center justify-center">
-            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 opacity-60 blur-sm group-hover:opacity-100 transition-opacity" />
+            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-purple-500/40 to-pink-500/40 opacity-50 blur-sm group-hover:opacity-100 transition-opacity" />
             
             <svg
-              className="w-5 h-5 relative z-10 fill-none stroke-current stroke-[2.5] text-purple-200 group-hover:text-white group-hover:-translate-y-0.5 transition-transform"
+              className="w-5 h-5 relative z-10 fill-none stroke-current stroke-[2.5] text-white/90 group-hover:text-white group-hover:-translate-y-0.5 transition-transform"
               viewBox="0 0 24 24"
             >
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
@@ -776,11 +794,11 @@ export default function CosmicEffects() {
         </button>
       )}
 
-      {/* 6. Interactive Floating Cyber Vertical Scroll Navigator (Desktop / Tablet) */}
+      {/* 6. Interactive Floating Apple Glass Vertical Scroll Navigator (Desktop / Tablet) */}
       <div 
         aria-label="Page Scroll Navigator"
-        className={`fixed right-3.5 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-2 p-1.5 rounded-full bg-[#0b0517]/80 border border-purple-500/30 backdrop-blur-xl shadow-[0_0_30px_rgba(0,0,0,0.8),inset_0_0_15px_rgba(168,85,247,0.15)] transition-all duration-500 ${
-          isScrolling ? 'scale-105 border-pink-500/50 shadow-[0_0_35px_rgba(236,72,153,0.35)]' : 'scale-100 opacity-80 hover:opacity-100'
+        className={`!fixed right-3.5 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-2 p-1.5 rounded-full apple-glass shadow-[0_15px_40px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.4)] transition-all duration-500 ${
+          isScrolling ? 'scale-105 border-white/40 shadow-[0_20px_50px_rgba(236,72,153,0.35)]' : 'scale-100 opacity-80 hover:opacity-100'
         }`}
       >
         {/* Glow ambient background aura */}

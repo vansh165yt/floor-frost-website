@@ -1108,16 +1108,17 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 w-full">
-            {/* Bento Card 1: 4K Broadcast Tech */}
+            {/* Bento Card 1: 4K Broadcast Tech (Apple VisionOS Glass Card) */}
             <div 
               data-reveal-delay="100" 
-              className="md:col-span-2 order-2 md:order-1 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/20 backdrop-blur-2xl p-5 sm:p-8 md:p-10 flex flex-col justify-between gap-6 sm:gap-8 relative overflow-hidden shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] group hover:border-purple-400/70 hover:shadow-[0_0_55px_rgba(168,85,247,0.35)] hover-lift shimmer-hover transition-all duration-300 tilt-card scroll-scale-in border-beam-card"
+              className="md:col-span-2 order-2 md:order-1 rounded-2xl sm:rounded-3xl apple-glass-card apple-glass-sheen p-5 sm:p-8 md:p-10 flex flex-col justify-between gap-6 sm:gap-8 relative overflow-hidden group hover-lift transition-all duration-300 tilt-card scroll-scale-in"
             >
+              <div className="apple-glass-glare" />
               <div className="tilt-glare" />
               <div className="absolute -top-20 -right-20 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl group-hover:bg-purple-500/35 transition-all pointer-events-none" />
               
               <div className="flex justify-between items-start z-10">
-                <span className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider backdrop-blur-md">
+                <span className="px-3.5 py-1.5 rounded-full apple-glass-pill text-purple-300 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
                   01 / BROADCAST TECH
                 </span>
                 <span className="text-xl sm:text-2xl">📡</span>
@@ -1132,7 +1133,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/20 backdrop-blur-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 z-10 shadow-lg">
+              <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl apple-glass flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 z-10 shadow-lg">
                 <div className="flex items-center gap-3">
                   {/* Dynamic Realistic Equalizer Bars */}
                   <div className="flex items-end gap-1.5 h-7 sm:h-8">
@@ -1152,19 +1153,20 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Bento Card 2: Live Subscriber Count (Order 1 on mobile: Hero metric comes first!) */}
+            {/* Bento Card 2: Live Subscriber Count (Apple VisionOS Glass Card) */}
             <div 
               data-reveal-delay="200"
-              className="order-1 md:order-2 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/20 backdrop-blur-2xl p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 relative overflow-hidden shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] group hover:border-pink-400/70 hover:shadow-[0_0_55px_rgba(236,72,153,0.35)] hover-lift shimmer-hover transition-all duration-300 tilt-card scroll-scale-in"
+              className="order-1 md:order-2 rounded-2xl sm:rounded-3xl apple-glass-card apple-glass-sheen p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 relative overflow-hidden group hover-lift transition-all duration-300 tilt-card scroll-scale-in"
             >
+              <div className="apple-glass-glare" />
               <div className="tilt-glare" />
               <div className="absolute -top-10 -left-10 w-44 h-44 bg-pink-500/15 rounded-full blur-2xl group-hover:bg-pink-500/30 transition-all pointer-events-none" />
 
               <div className="flex justify-between items-start z-10">
-                <span className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-300 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider backdrop-blur-md">
+                <span className="px-3.5 py-1.5 rounded-full apple-glass-pill text-pink-300 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
                   02 / AUDIENCE
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-red-600/30 border border-red-500/50 text-red-400 text-[10px] font-mono font-bold animate-pulse flex items-center gap-1 shadow-[0_0_15px_rgba(239,68,68,0.3)]">
+                <span className="px-2.5 py-1 rounded-full apple-glass-pill bg-red-600/30 border-red-500/50 text-red-400 text-[10px] font-mono font-bold animate-pulse flex items-center gap-1 shadow-[0_0_15px_rgba(239,68,68,0.3)]">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-ping" />
                   LIVE SUBSCRIBERS
                 </span>
@@ -1181,7 +1183,7 @@ export default function Home() {
               </div>
 
               <div className="flex items-center gap-3 pt-3.5 sm:pt-4 border-t border-white/15 z-10">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-purple-400 relative shadow-md shrink-0">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-white/40 relative shadow-md shrink-0">
                   <NextImage src="/logo.png" alt="Floor Frost" fill className="object-cover" />
                 </div>
                 <div>
@@ -1191,14 +1193,15 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Bento Card 3: Supported Platforms */}
+            {/* Bento Card 3: Supported Platforms (Apple VisionOS Glass Card) */}
             <div 
               data-reveal-delay="300"
-              className="order-3 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/20 backdrop-blur-2xl p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 relative overflow-hidden shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] group hover:border-indigo-400/70 hover:shadow-[0_0_55px_rgba(129,140,248,0.35)] hover-lift shimmer-hover transition-all duration-300 tilt-card scroll-scale-in"
+              className="order-3 rounded-2xl sm:rounded-3xl apple-glass-card apple-glass-sheen p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 relative overflow-hidden group hover-lift transition-all duration-300 tilt-card scroll-scale-in"
             >
+              <div className="apple-glass-glare" />
               <div className="tilt-glare" />
               <div className="flex justify-between items-start z-10">
-                <span className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider backdrop-blur-md">
+                <span className="px-3.5 py-1.5 rounded-full apple-glass-pill text-indigo-300 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
                   03 / ECOSYSTEM
                 </span>
                 <span className="text-xl sm:text-2xl">🕹️</span>
@@ -1215,7 +1218,7 @@ export default function Home() {
                 {["PC Master Race", "PlayStation 5", "Steam Deck", "Mobile 4K", "Telegram Web3"].map((platform) => (
                   <span 
                     key={platform}
-                    className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-[11px] sm:text-xs font-mono text-zinc-200 font-medium hover:border-pink-400/60 hover:bg-white/15 hover:scale-105 transition-all backdrop-blur-md shadow-sm"
+                    className="px-3 py-1.5 rounded-full apple-glass-pill text-[11px] sm:text-xs font-mono text-zinc-200 font-medium"
                   >
                     {platform}
                   </span>
@@ -1223,14 +1226,15 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Bento Card 4: Vision & Legion Call to Action */}
+            {/* Bento Card 4: Vision & Legion Call to Action (Apple VisionOS Glass Card) */}
             <div 
               data-reveal-delay="400"
-              className="md:col-span-2 order-4 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-white/20 backdrop-blur-2xl p-5 sm:p-8 md:p-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5 sm:gap-6 relative overflow-hidden shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] group hover:border-pink-400/70 hover:shadow-[0_0_55px_rgba(236,72,153,0.35)] hover-lift shimmer-hover transition-all duration-300 tilt-card scroll-scale-in"
+              className="md:col-span-2 order-4 rounded-2xl sm:rounded-3xl apple-glass-card apple-glass-sheen p-5 sm:p-8 md:p-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5 sm:gap-6 relative overflow-hidden group hover-lift transition-all duration-300 tilt-card scroll-scale-in"
             >
+              <div className="apple-glass-glare" />
               <div className="tilt-glare" />
               <div className="flex flex-col gap-2 sm:gap-3 max-w-lg z-10">
-                <span className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-300 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider self-start backdrop-blur-md">
+                <span className="px-3.5 py-1.5 rounded-full apple-glass-pill text-pink-300 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider self-start">
                   04 / VISION
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-tight text-white">
@@ -1245,7 +1249,7 @@ export default function Home() {
                 href="https://discord.gg/aN5CCRT6CS" 
                 target="_blank"
                 rel="noreferrer"
-                className="w-full sm:w-auto text-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 font-bold text-xs sm:text-sm text-white shadow-[0_0_30px_rgba(219,39,119,0.5)] hover:scale-105 active:scale-95 transition-all shrink-0 border border-pink-400/40 z-10 magnetic-btn"
+                className="w-full sm:w-auto text-center px-6 sm:px-8 py-3.5 sm:py-4 rounded-full apple-glass-pill bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 font-bold text-xs sm:text-sm text-white shadow-[0_10px_30px_rgba(219,39,119,0.5)] shrink-0 z-10 magnetic-btn"
               >
                 Join The Legion →
               </a>
@@ -1261,21 +1265,22 @@ export default function Home() {
           <div className="relative flex flex-col items-center justify-center scroll-slide-left w-full">
             <div className="absolute w-72 sm:w-80 h-72 sm:h-80 bg-purple-600/30 rounded-full blur-3xl animate-pulse pointer-events-none" />
             
-            {/* Mobile-only Quick Status Badges above Avatar (Prevents side-overflow on narrow phones) */}
+            {/* Mobile-only Quick Status Badges above Avatar */}
             <div className="flex sm:hidden items-center justify-between gap-2 w-full max-w-[280px] mb-3 z-20">
-              <div className="px-3 py-1.5 rounded-xl bg-zinc-900/90 border border-purple-500/40 backdrop-blur-xl text-[10px] flex items-center gap-1.5 shadow-md">
+              <div className="px-3 py-1.5 rounded-xl apple-glass-pill text-[10px] flex items-center gap-1.5 shadow-md">
                 <span>🎮</span>
                 <span className="text-lime-400 font-bold">Pro Walkthroughs</span>
               </div>
-              <div className="px-3 py-1.5 rounded-xl bg-zinc-900/90 border border-purple-500/40 backdrop-blur-xl text-[10px] flex items-center gap-1.5 shadow-md">
+              <div className="px-3 py-1.5 rounded-xl apple-glass-pill text-[10px] flex items-center gap-1.5 shadow-md">
                 <span>🔥</span>
                 <span className="text-purple-300 font-bold">Frost Legion</span>
               </div>
             </div>
 
-            <div className="relative z-10 w-full max-w-[280px] sm:w-80 md:w-96 rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-purple-500/50 shadow-[0_0_50px_rgba(168,85,247,0.4)] bg-gradient-to-b from-purple-950 to-zinc-950 p-3 sm:p-4 tilt-card">
+            <div className="relative z-10 w-full max-w-[280px] sm:w-80 md:w-96 rounded-2xl sm:rounded-3xl overflow-hidden apple-glass-card apple-glass-sheen shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_40px_rgba(168,85,247,0.3)] p-3 sm:p-4 tilt-card">
+              <div className="apple-glass-glare" />
               <div className="tilt-glare" />
-              <div className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-purple-400/30">
+              <div className="relative w-full aspect-square rounded-xl sm:rounded-2xl overflow-hidden border border-white/20 shadow-inner">
                 <NextImage 
                   src="/logo.png" 
                   alt="Floor Frost Avatar" 
@@ -1288,14 +1293,15 @@ export default function Home() {
                   <h4 className="font-bold text-base sm:text-lg text-white">FLOOR FROST</h4>
                   <p className="text-[11px] sm:text-xs text-purple-400">@FloorFrost</p>
                 </div>
-                <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-red-600/30 border border-red-500/50 text-red-400 text-[10px] sm:text-xs font-bold">
+                <span className="px-3 py-1 rounded-full apple-glass-pill bg-red-600/30 border-red-500/50 text-red-400 text-[10px] sm:text-xs font-bold">
                   LIVE CREATOR
                 </span>
               </div>
             </div>
 
-            {/* Desktop Floating Badges (Identical on sm screens and above) */}
-            <div className="hidden sm:flex absolute top-6 -left-4 sm:-left-6 z-20 px-4 py-3 rounded-2xl bg-zinc-900/90 border border-purple-500/40 backdrop-blur-xl shadow-2xl text-xs items-center gap-3">
+            {/* Desktop Floating Badges with Apple Glass Pill Polish */}
+            <div className="hidden sm:flex !absolute top-6 -left-4 sm:-left-6 z-20 px-4 py-3 rounded-2xl apple-glass-card apple-glass-sheen shadow-2xl text-xs items-center gap-3">
+              <div className="apple-glass-glare" />
               <span className="text-2xl">🎮</span>
               <div>
                 <p className="text-zinc-400 text-[10px] uppercase font-mono">Gaming Content</p>
@@ -1303,7 +1309,8 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="hidden sm:flex absolute bottom-6 -right-4 sm:-right-6 z-20 px-4 py-3 rounded-2xl bg-zinc-900/90 border border-purple-500/40 backdrop-blur-xl shadow-2xl text-xs items-center gap-3">
+            <div className="hidden sm:flex !absolute bottom-6 -right-4 sm:-right-6 z-20 px-4 py-3 rounded-2xl apple-glass-card apple-glass-sheen shadow-2xl text-xs items-center gap-3">
+              <div className="apple-glass-glare" />
               <span className="text-2xl">🔥</span>
               <div>
                 <p className="text-zinc-400 text-[10px] uppercase font-mono">Community</p>
@@ -1711,29 +1718,30 @@ export default function Home() {
       {/* 5.5 LIVE DISCORD ANNOUNCEMENTS */}
       <DiscordAnnouncements />
 
-      {/* 6. COMMUNITY & DISCORD BANNER WITH REAL LINKS */}
+      {/* 6. COMMUNITY & DISCORD BANNER WITH REAL LINKS (Apple VisionOS Glass Style) */}
       <section id="community" className="relative py-16 sm:py-24 px-4 sm:px-12 lg:px-20 bg-[#06030a] border-t border-purple-900/20 content-auto">
-        <div className="max-w-6xl mx-auto rounded-2xl sm:rounded-3xl bg-gradient-to-r from-purple-950 via-indigo-950 to-zinc-950 border border-purple-500/30 p-6 sm:p-10 md:p-16 relative overflow-hidden flex flex-col items-center text-center gap-6 sm:gap-8 shadow-[0_0_60px_rgba(147,51,234,0.3)] z-30 tilt-card scroll-scale-in border-beam-card">
+        <div className="max-w-6xl mx-auto rounded-2xl sm:rounded-3xl apple-glass-card apple-glass-sheen p-6 sm:p-10 md:p-16 relative overflow-hidden flex flex-col items-center text-center gap-6 sm:gap-8 shadow-[0_30px_90px_rgba(0,0,0,0.85),0_0_50px_rgba(147,51,234,0.25)] z-30 tilt-card scroll-scale-in">
+          <div className="apple-glass-glare" />
           <div className="tilt-glare" />
           <div className="absolute w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none" />
 
           {/* Floating Cyber Status Badges (Desktop) */}
-          <div className="hidden lg:flex absolute top-10 left-10 px-4 py-2 rounded-2xl bg-black/60 border border-purple-400/40 backdrop-blur-md items-center gap-2 text-xs font-mono text-purple-200 animate-float shadow-lg pointer-events-none">
+          <div className="hidden lg:flex !absolute top-10 left-10 z-20 px-4 py-2 rounded-full apple-glass-pill items-center gap-2 text-xs font-mono text-purple-200 animate-apple-float shadow-lg pointer-events-none">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
             <span>DISCORD // {discordStats.onlineCount} ONLINE</span>
           </div>
-          <div className="hidden lg:flex absolute bottom-10 right-10 px-4 py-2 rounded-2xl bg-black/60 border border-pink-400/40 backdrop-blur-md items-center gap-2 text-xs font-mono text-pink-200 animate-float-slow shadow-lg pointer-events-none">
+          <div className="hidden lg:flex !absolute bottom-10 right-10 z-20 px-4 py-2 rounded-full apple-glass-pill items-center gap-2 text-xs font-mono text-pink-200 animate-apple-float-delayed shadow-lg pointer-events-none">
             <span className="w-2 h-2 rounded-full bg-red-400 animate-ping" />
             <span>YOUTUBE // 4K 60FPS</span>
           </div>
 
-          {/* Mobile-only status pill (Ensures mobile users get real-time status without desktop off-screen clutter) */}
+          {/* Mobile-only status pill with Apple Glass Pill styling */}
           <div className="flex lg:hidden items-center justify-center gap-2 mb-1 flex-wrap">
-            <span className="px-2.5 py-1 rounded-full bg-black/60 border border-purple-400/40 text-[10px] font-mono text-purple-200 flex items-center gap-1.5 shadow-sm">
+            <span className="px-3 py-1.5 rounded-full apple-glass-pill text-[10px] font-mono text-purple-200 flex items-center gap-1.5 shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
               <span>DISCORD: {discordStats.onlineCount} ONLINE</span>
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-black/60 border border-pink-400/40 text-[10px] font-mono text-pink-200 flex items-center gap-1.5 shadow-sm">
+            <span className="px-3 py-1.5 rounded-full apple-glass-pill text-[10px] font-mono text-pink-200 flex items-center gap-1.5 shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-ping" />
               <span>YOUTUBE: 4K 60FPS</span>
             </span>

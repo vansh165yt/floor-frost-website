@@ -129,22 +129,23 @@ export default function AnnouncementsPage() {
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 relative z-10 flex flex-col gap-10">
 
-        {/* Hero Section Banner */}
-        <div className="relative rounded-2xl sm:rounded-[2.5rem] bg-gradient-to-br from-white/[0.05] via-[#100b24]/90 to-[#080514]/95 border-2 border-indigo-500/30 backdrop-blur-2xl p-6 sm:p-10 shadow-[0_15px_45px_rgba(0,0,0,0.6)] flex flex-col items-start gap-6 overflow-hidden group scroll-fade-up shimmer-glass-card">
+        {/* Hero Section Banner (Apple VisionOS Glass Style) */}
+        <div className="relative rounded-2xl sm:rounded-[2.5rem] apple-glass-card apple-glass-sheen p-6 sm:p-10 shadow-[0_25px_70px_rgba(0,0,0,0.85)] flex flex-col items-start gap-6 overflow-hidden group scroll-fade-up">
+          <div className="apple-glass-glare" />
           <div className="tilt-glare" />
           <div className="absolute -top-24 -right-24 w-80 h-80 bg-gradient-to-br from-[#5865f2]/30 via-purple-500/25 to-pink-500/20 rounded-full blur-3xl group-hover:scale-125 transition-transform duration-700 pointer-events-none" />
 
-          {/* Badges Bar */}
+          {/* Badges Bar with Apple Glass Pills */}
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3.5 py-1.5 rounded-full bg-[#5865f2]/20 border border-[#5865f2]/40 text-indigo-300 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase backdrop-blur-md flex items-center gap-1.5 shadow-[0_0_15px_rgba(88,101,242,0.3)]">
+            <span className="px-3.5 py-1.5 rounded-full apple-glass-pill text-indigo-300 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase flex items-center gap-1.5 shadow-[0_0_15px_rgba(88,101,242,0.3)]">
               <span className="w-2 h-2 rounded-full bg-[#5865f2] animate-ping" />
               COMMUNITY BROADCASTS
             </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase backdrop-blur-md flex items-center gap-1.5">
+            <span className="px-3.5 py-1.5 rounded-full apple-glass-pill text-emerald-300 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               {announcements.length} BROADCASTS LOADED
             </span>
-            <span className="px-3.5 py-1.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-300 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase backdrop-blur-md flex items-center gap-1.5 shadow-[0_0_15px_rgba(236,72,153,0.2)]">
+            <span className="px-3.5 py-1.5 rounded-full apple-glass-pill text-pink-300 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase flex items-center gap-1.5 shadow-[0_0_15px_rgba(236,72,153,0.2)]">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>💬 {discordStats.onlineCount} ONLINE NOW</span>
             </span>
@@ -167,7 +168,7 @@ export default function AnnouncementsPage() {
                 href="https://discord.gg/aN5CCRT6CS"
                 target="_blank"
                 rel="noreferrer"
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#5865f2] to-[#7289da] hover:from-[#4752c4] hover:to-[#5865f2] text-white text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-2.5 shadow-[0_0_25px_rgba(88,101,242,0.6)] hover:scale-105 active:scale-95"
+                className="px-6 py-3 rounded-xl apple-glass-pill bg-gradient-to-r from-[#5865f2] to-[#7289da] hover:from-[#4752c4] hover:to-[#5865f2] text-white text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-2.5 shadow-[0_10px_25px_rgba(88,101,242,0.6)] hover:scale-105 active:scale-95"
               >
                 <span>Join Official Discord Server</span>
                 <span className="text-base">💬</span>
@@ -177,7 +178,7 @@ export default function AnnouncementsPage() {
                 href="https://youtube.com/@floorfrost"
                 target="_blank"
                 rel="noreferrer"
-                className="px-5 py-3 rounded-xl bg-red-600/80 hover:bg-red-500 text-white text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-2 hover:scale-105"
+                className="px-5 py-3 rounded-xl apple-glass-pill bg-red-600/80 hover:bg-red-500 text-white text-xs font-mono font-bold uppercase tracking-wider transition-all flex items-center gap-2 hover:scale-105"
               >
                 <span>Floor Frost YouTube</span>
                 <span>↗</span>
@@ -222,8 +223,9 @@ export default function AnnouncementsPage() {
               {filteredAnnouncements.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="group rounded-3xl bg-gradient-to-b from-[#110a24]/95 via-[#0b0617]/95 to-[#06030e]/95 border-2 border-indigo-500/30 p-6 sm:p-8 flex flex-col gap-6 shadow-[0_10px_35px_rgba(88,101,242,0.15)] hover:border-[#5865f2] hover:shadow-[0_0_50px_rgba(88,101,242,0.4)] hover-lift shimmer-glass-card tilt-card transition-all duration-300 relative overflow-hidden"
+                  className="group rounded-3xl apple-glass-card apple-glass-sheen p-6 sm:p-8 flex flex-col gap-6 shadow-[0_20px_60px_rgba(0,0,0,0.8)] hover-lift tilt-card transition-all duration-300 relative overflow-hidden"
                 >
+                  <div className="apple-glass-glare" />
                   <div className="tilt-glare" />
                   <div className="absolute top-0 right-0 w-80 h-80 bg-[#5865f2]/10 rounded-full blur-3xl pointer-events-none group-hover:bg-[#5865f2]/20 transition-colors" />
 
